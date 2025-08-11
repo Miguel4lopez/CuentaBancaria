@@ -31,11 +31,18 @@ public class CuentaBancaria {
         saldo = in.nextInt();  
     }
     public void Depositar() {
-        System.out.println("Ingrese el monto que desea depositar:\n");
-        int di = in.nextInt();
-        saldo+=di;
-        historial.add("\n Deposito :"+saldo);
-        System.out.println("Saldo actualizado:"+ saldo+"\n");
+        int di;
+        do {
+            System.out.println("Ingrese el monto que desea depositar:\n");
+            di = in.nextInt();
+            if (di>0) {
+                saldo+=di;
+                historial.add("\n Deposito :"+saldo);
+                System.out.println("Saldo actualizado:"+ saldo+"\n");
+            }else{
+                System.out.println("Ingrese una cantidad valida\n");
+            }
+        } while (di<0);
     }    
     private void Retirar() {
         System.out.println("Ingrese el monto que desea retirar:\n");
